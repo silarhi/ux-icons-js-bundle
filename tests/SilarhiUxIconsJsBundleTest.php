@@ -55,7 +55,7 @@ final class SilarhiUxIconsJsBundleTest extends TestCase
      * @param array<string, mixed>               $config
      * @param array<string, array{path: string}> $bundles
      *
-     * @return array<array<string, mixed>>
+     * @return list<mixed>
      */
     private function prepend(array $config, array $bundles = ['FrameworkBundle' => ['path' => __DIR__], 'AssetMapperBundle' => ['path' => __DIR__]]): array
     {
