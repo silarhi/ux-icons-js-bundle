@@ -22,10 +22,13 @@ pnpm add @silarhi/ux-icons-js               # renders them
 ```
 
 ```jsx
+// assets/components/DeleteButton.jsx
 import { UXIcon } from '@silarhi/ux-icons-js/react'
-import { LucideTrash2Icon } from '../var/icons/index.js'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
 
-const icon = <UXIcon icon={LucideTrash2Icon} className="text-danger" aria-label="Delete" />
+export function DeleteButton() {
+    return <UXIcon icon={LucideTrash2Icon} className="text-danger" aria-label="Delete" />
+}
 ```
 
 <CardGrid>

@@ -5,6 +5,8 @@ sidebar:
     order: 1
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
+
 The bundle dumps every **local** icon into `var/icons/index.js`:
 
 - the SVG files of the `ux_icons.icon_dir` directory (`assets/icons/` by default),
@@ -17,13 +19,16 @@ Remote icons are not dumped: [import or lock them](/php/remote-icons/) first.
 
 - **On cache warmup**: `cache:clear`, `cache:warmup`, and in `dev` every time the container is rebuilt. The cache
   warmer is not optional: the dump directory exists as soon as the container is built, as AssetMapper requires.
-- **In `dev`, when an SVG file changes**: the icon directory and the icon set paths are tracked like the translation
+- **In `dev`, when an SVG file changes** <Since version="0.4" />: the icon directory and the icon set paths are tracked like the translation
   directories, so adding, changing or removing an SVG file rebuilds the container on the next request, which dumps the
   icons again. Only the changed files are rewritten, so your bundler rebuilds that icon alone.
 - **With the command**, e.g. from a script or when no request is made:
 
-    ```console
-    $ php bin/console ux-icons-js:dump
+    ```bash
+    php bin/console ux-icons-js:dump
+    ```
+
+    ```text
      [OK] Dumped 42 icon(s).
     ```
 
@@ -34,6 +39,10 @@ Remote icons are not dumped: [import or lock them](/php/remote-icons/) first.
 Dumping only reads local files: it never downloads an icon, even with `ux_icons.iconify.on_demand`.
 
 ## Filtering the icons
+
+:::note[Added in 0.4]
+The `icons` option.
+:::
 
 When an icon set `path` holds a whole icon set, dumping thousands of icons makes `loaders.js` large, and fills the
 dump directory with their modules. The `icons` option keeps only the matching names, like the `keys_patterns` of
@@ -84,5 +93,6 @@ then fails and names both: rename one of them.
 | `var/icons/loaders.d.ts` | Its types, with the `IconName` union of the dumped names                                 |
 | `var/icons/icons/*.js`   | One module per icon (`lucide--trash-2.js`), loaded by `loaders.js`                       |
 
-Both are generated: do not edit or commit them. The directory is configurable with
+`dump_typescript: false` skips the `.d.ts` files, `dump_loaders: false` skips `loaders.js`, `loaders.d.ts` and the icon
+modules. All of them are generated: do not edit or commit them. The directory is configurable with
 [`dump_directory`](/reference/configuration/).

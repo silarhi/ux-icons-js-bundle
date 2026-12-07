@@ -5,20 +5,27 @@ sidebar:
     order: 6
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import LazyDemo from '../../../components/LazyDemo.astro'
 
 Named imports need the icon name when you write the code. When it only comes at runtime, e.g. from an API response
 like `{ "icon": "lucide:trash-2" }`, load the icon by its name with the dumped `loaders` map:
 
 ```js
+// assets/controllers/status_controller.js
+import { Controller } from '@hotwired/stimulus'
 import { createIconElement, loadIcon } from '@silarhi/ux-icons-js'
-import { loaders } from '../var/icons/loaders.js'
+import { loaders } from '../../var/icons/loaders.js'
 
-const data = await (await fetch('/api/status')).json()
+export default class extends Controller {
+    async connect() {
+        const status = await (await fetch('/api/status')).json()
 
-const icon = await loadIcon(loaders, data.icon) // null for an unknown name
-if (icon) {
-    badge.append(createIconElement(icon, { class: 'text-success' }))
+        const icon = await loadIcon(loaders, status.icon) // null for an unknown name
+        if (icon) {
+            this.element.append(createIconElement(icon, { class: 'text-success' }))
+        }
+    }
 }
 ```
 
@@ -30,15 +37,16 @@ your browser to see it.
 `var/icons/loaders.js` maps every dumped name, aliases included, to the module of that icon alone:
 
 ```js
+// var/icons/loaders.js
 export const loaders = {
     'lucide:trash-2': () => import('./icons/lucide--trash-2.js'),
-    // …
+    // ...
 }
 ```
 
 Your bundler splits each icon into its own chunk: importing `loaders` downloads none of them, and `loadIcon()` downloads
-only the requested one. Static imports from `index.js` are not affected, they stay in your bundle and tree-shaken; and an app that only uses
-`UXIcon` does not bundle the loading code of `UXLazyIcon`.
+only the requested one. Static imports from `index.js` are not affected: they stay in your bundle, tree-shaken. An
+application that only uses `UXIcon` does not bundle the loading code of `UXLazyIcon`.
 
 ## `loadIcon()`
 
@@ -53,11 +61,17 @@ loadIcon(loaders: UXIconLoaders, name: string | null | undefined): Promise<UXIco
 
 ## `preloadIcons()` and `hasIcon()`
 
+<Since version="0.4" />
+
 `preloadIcons()` loads several icons at once, e.g. the icons of a menu before it opens, so that they render without a
 fallback. It resolves to the icons in the same order, `null` for an unknown name:
 
 ```js
-import { hasIcon, preloadIcons } from '@silarhi/ux-icons-js'
+// assets/menu.js
+import { preloadIcons } from '@silarhi/ux-icons-js'
+import { loaders } from '../var/icons/loaders.js'
+
+const items = await (await fetch('/api/menu')).json()
 
 await preloadIcons(
     loaders,
@@ -68,8 +82,16 @@ await preloadIcons(
 `hasIcon()` tells whether the dump knows a name, without loading it, e.g. to validate a name from a CMS:
 
 ```js
-if (!hasIcon(loaders, block.icon)) {
-    console.warn(`Unknown icon "${block.icon}"`)
+// assets/blocks.js
+import { hasIcon } from '@silarhi/ux-icons-js'
+import { loaders } from '../var/icons/loaders.js'
+
+const blocks = await (await fetch('/api/blocks')).json()
+
+for (const block of blocks) {
+    if (!hasIcon(loaders, block.icon)) {
+        console.warn(`Unknown icon "${block.icon}"`)
+    }
 }
 ```
 
@@ -79,31 +101,48 @@ if (!hasIcon(loaders, block.icon)) {
 icon loads, or for an unknown name:
 
 ```jsx
+// assets/components/StatusIcon.jsx
 import { UXLazyIcon } from '@silarhi/ux-icons-js/react'
-import { loaders } from '../var/icons/loaders.js'
+import { loaders } from '../../var/icons/loaders.js'
 
-const badge = <UXLazyIcon name={status.icon} loaders={loaders} fallback={<span className="placeholder" />} />
+export function StatusIcon({ status }) {
+    return <UXLazyIcon name={status.icon} loaders={loaders} fallback={<span className="placeholder" />} />
+}
 ```
 
 With Preact, import it from `@silarhi/ux-icons-js/preact`; the props are the same, with Preact's `class`.
 
 ```vue
-<UXLazyIcon :name="status.icon" :loaders="loaders" class="text-success">
-    <template #fallback><span class="placeholder" /></template>
-</UXLazyIcon>
+<!-- assets/components/StatusIcon.vue -->
+<script setup>
+import { UXLazyIcon } from '@silarhi/ux-icons-js/vue'
+import { loaders } from '../../var/icons/loaders.js'
+
+defineProps(['status'])
+</script>
+
+<template>
+    <UXLazyIcon :name="status.icon" :loaders="loaders" class="text-success">
+        <template #fallback><span class="placeholder" /></template>
+    </UXLazyIcon>
+</template>
 ```
 
 An icon loaded earlier renders at once, without the fallback, also during a server-side render.
 
 ### `useIcon()`
 
+<Since version="0.4" />
+
 To render the icon yourself, `useIcon()` returns it once loaded, and `null` while it loads, for an unknown name, or if
 it fails to load. It is a hook in React and Preact:
 
 ```jsx
+// assets/components/StatusBadge.jsx
 import { UXIcon, useIcon } from '@silarhi/ux-icons-js/react'
+import { loaders } from '../../var/icons/loaders.js'
 
-function StatusBadge({ status }) {
+export function StatusBadge({ status }) {
     const icon = useIcon(loaders, status.icon)
 
     return <span className="badge">{icon ? <UXIcon icon={icon} /> : status.label}</span>
@@ -113,9 +152,10 @@ function StatusBadge({ status }) {
 and a composable in Vue, which takes the name as a value, a ref or a getter, and returns a ref:
 
 ```vue
+<!-- assets/components/StatusBadge.vue -->
 <script setup>
 import { UXIcon, useIcon } from '@silarhi/ux-icons-js/vue'
-import { loaders } from '../var/icons/loaders.js'
+import { loaders } from '../../var/icons/loaders.js'
 
 const props = defineProps(['status'])
 const icon = useIcon(loaders, () => props.status.icon)
@@ -128,7 +168,7 @@ const icon = useIcon(loaders, () => props.status.icon)
 
 ## Without a framework
 
-The [`<ux-icon>` element](/javascript/custom-element/) renders an icon by its name in plain HTML: Twig templates, Turbo
+<Since version="0.4" /> The [`<ux-icon>` element](/javascript/custom-element/) renders an icon by its name in plain HTML: Twig templates, Turbo
 Streams, HTML built by a Stimulus controller.
 
 ## TypeScript
@@ -136,26 +176,33 @@ Streams, HTML built by a Stimulus controller.
 The dumped `loaders.d.ts` exports the union of the dumped names, to type your API responses:
 
 ```ts
-import type { IconName } from '../var/icons/loaders.js'
+// assets/types/status.ts
+import type { IconName } from '../../var/icons/loaders.js'
 
-interface Status {
+export interface Status {
     label: string
-    icon: IconName // 'lucide:trash-2' | 'user' | …
+    icon: IconName // 'lucide:trash-2' | 'user' | ...
 }
 ```
 
-The names are typed from the loaders: your editor suggests the dumped names for `loadIcon()`, `useIcon()` and the
+<Since version="0.4" /> The names are typed from the loaders: your editor suggests the dumped names for `loadIcon()`, `useIcon()` and the
 `name` of `UXLazyIcon`, and `loadIcon()` resolves to a `UXIconData<IconName>`. Any other string is still accepted, as a
 name from an API is only known at runtime. `hasIcon()` narrows a string to `IconName`:
 
 ```ts
-const name: string = data.icon
+// assets/status.ts
+import { hasIcon } from '@silarhi/ux-icons-js'
+import { loaders } from '../var/icons/loaders.js'
+
+const data: { icon: string } = await (await fetch('/api/status')).json()
+
+const name = data.icon
 if (hasIcon(loaders, name)) {
     // name: IconName
 }
 ```
 
-This needs TypeScript 5.4 or later (`NoInfer`).
+These types need TypeScript 5.4 or later (`NoInfer`).
 
 ## Only local icons
 
@@ -163,5 +210,5 @@ Like the named exports, the loaders only know the dumped, local icons. `ux:icons
 returns: download them first with `ux:icons:import` (see [remote icons](/php/remote-icons/)), or keep them in your icon
 directory.
 
-An application that never loads an icon by its name can skip `loaders.js` and the icon modules with
-[`dump_loaders: false`](/reference/configuration/).
+<Since version="0.4" /> An application that never loads an icon by its name can skip `loaders.js` and the icon modules
+with [`dump_loaders: false`](/reference/configuration/).

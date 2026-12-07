@@ -5,11 +5,18 @@ sidebar:
     order: 4
 ---
 
-```jsx
-import { UXIcon } from '@silarhi/ux-icons-js/preact'
-import { LucideTrash2Icon } from '../var/icons/index.js'
+:::note[Added in 0.3]
+The `@silarhi/ux-icons-js/preact` entry point. Preact 11 is supported since 0.3.1.
+:::
 
-const icon = <UXIcon icon={LucideTrash2Icon} class="text-danger" aria-label="Delete" />
+```jsx
+// assets/components/DeleteButton.jsx
+import { UXIcon } from '@silarhi/ux-icons-js/preact'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
+
+export function DeleteButton() {
+    return <UXIcon icon={LucideTrash2Icon} class="text-danger" aria-label="Delete" />
+}
 ```
 
 `UXIcon` takes the icon in its `icon` prop and any SVG prop (`JSX.IntrinsicElements['svg']`), except `children` and
@@ -24,7 +31,13 @@ the [React component](/javascript/react/) works too, but this one skips the comp
 - **Other props** (event handlers, `style` objects, refs, signals) are passed to Preact as-is:
 
     ```jsx
-    <UXIcon icon={LucideTrash2Icon} onClick={remove} style={{ color: 'red' }} />
+    // assets/components/DeleteButton.jsx
+    import { UXIcon } from '@silarhi/ux-icons-js/preact'
+    import { LucideTrash2Icon } from '../../var/icons/index.js'
+
+    export function DeleteButton({ onDelete }) {
+        return <UXIcon icon={LucideTrash2Icon} onClick={onDelete} style={{ color: 'red' }} />
+    }
     ```
 
 Preact takes HTML attribute names, so the dumped attributes (`class`, `stroke-width`, `xlink:href`) are given as they
@@ -39,10 +52,13 @@ With an icon name known only at runtime, use `UXLazyIcon` with the `name` and th
 while the icon loads, or for an unknown name (default: nothing). Its other props are the ones of `UXIcon`:
 
 ```jsx
+// assets/components/StatusIcon.jsx
 import { UXLazyIcon } from '@silarhi/ux-icons-js/preact'
-import { loaders } from '../var/icons/loaders.js'
+import { loaders } from '../../var/icons/loaders.js'
 
-const icon = <UXLazyIcon name={data.icon} loaders={loaders} fallback={null} />
+export function StatusIcon({ status }) {
+    return <UXLazyIcon name={status.icon} loaders={loaders} fallback={null} />
+}
 ```
 
 See [dynamic icon names](/javascript/dynamic-names/).

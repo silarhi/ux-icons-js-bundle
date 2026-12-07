@@ -11,8 +11,11 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
 
 The icons are dumped on cache warmup. Dump them by hand once, to see the result:
 
-```console
-$ php bin/console ux-icons-js:dump -v
+```bash
+php bin/console ux-icons-js:dump -v
+```
+
+```text
  * lucide:trash-2
  * user
 
@@ -28,20 +31,27 @@ becomes `LucideTrash2Icon`. Add `var/icons/` to your `.gitignore` if `var/` is n
 <TabItem label="JavaScript">
 
 ```js
-import { createIconElement, renderIcon } from '@silarhi/ux-icons-js'
-import { LucideTrash2Icon } from '../var/icons/index.js'
+// assets/controllers/delete_button_controller.js
+import { Controller } from '@hotwired/stimulus'
+import { createIconElement } from '@silarhi/ux-icons-js'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
 
-button.append(createIconElement(LucideTrash2Icon, { class: 'text-danger', 'aria-label': 'Delete' }))
-// or, as an HTML string
-button.innerHTML = renderIcon(LucideTrash2Icon, { class: 'text-danger', 'aria-label': 'Delete' })
+export default class extends Controller {
+    connect() {
+        this.element.append(createIconElement(LucideTrash2Icon, { class: 'text-danger', 'aria-label': 'Delete' }))
+    }
+}
 ```
+
+`renderIcon()` returns the same icon as an HTML string, see [vanilla JavaScript](/javascript/vanilla/).
 
 </TabItem>
 <TabItem label="React">
 
 ```jsx
+// assets/components/DeleteButton.jsx
 import { UXIcon } from '@silarhi/ux-icons-js/react'
-import { LucideTrash2Icon } from '../var/icons/index.js'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
 
 export function DeleteButton() {
     return (
@@ -56,8 +66,9 @@ export function DeleteButton() {
 <TabItem label="Preact">
 
 ```jsx
+// assets/components/DeleteButton.jsx
 import { UXIcon } from '@silarhi/ux-icons-js/preact'
-import { LucideTrash2Icon } from '../var/icons/index.js'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
 
 export function DeleteButton() {
     return (
@@ -72,9 +83,10 @@ export function DeleteButton() {
 <TabItem label="Vue">
 
 ```vue
+<!-- assets/components/DeleteButton.vue -->
 <script setup>
 import { UXIcon } from '@silarhi/ux-icons-js/vue'
-import { LucideTrash2Icon } from '../var/icons/index.js'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
 </script>
 
 <template>
@@ -94,8 +106,11 @@ The output is the one of `{{ ux_icon('lucide:trash-2', { class: 'text-danger', '
 Write the import first, then lock it: `ux:icons:lock` finds the icons imported in JavaScript, downloads them and dumps
 them again.
 
-```console
-$ php bin/console ux:icons:lock
+```bash
+php bin/console ux:icons:lock
+```
+
+```text
  ✓ Imported lucide:mail (License: ISC). Render with: {{ ux_icon('lucide:mail') }}
  JavaScript: import { LucideMailIcon }
  // Dumped 3 icon(s) for JavaScript.

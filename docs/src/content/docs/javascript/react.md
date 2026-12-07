@@ -6,10 +6,13 @@ sidebar:
 ---
 
 ```jsx
+// assets/components/DeleteButton.jsx
 import { UXIcon } from '@silarhi/ux-icons-js/react'
-import { LucideTrash2Icon } from '../var/icons/index.js'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
 
-const icon = <UXIcon icon={LucideTrash2Icon} className="text-danger" aria-label="Delete" />
+export function DeleteButton() {
+    return <UXIcon icon={LucideTrash2Icon} className="text-danger" aria-label="Delete" />
+}
 ```
 
 `UXIcon` takes the icon in its `icon` prop and any SVG prop (`SVGProps<SVGSVGElement>`), except `children` and
@@ -22,7 +25,13 @@ const icon = <UXIcon icon={LucideTrash2Icon} className="text-danger" aria-label=
 - **Other props** (event handlers, `style` objects, refs) are passed to React as-is:
 
     ```jsx
-    <UXIcon icon={LucideTrash2Icon} onClick={remove} style={{ color: 'red' }} />
+    // assets/components/DeleteButton.jsx
+    import { UXIcon } from '@silarhi/ux-icons-js/react'
+    import { LucideTrash2Icon } from '../../var/icons/index.js'
+
+    export function DeleteButton({ onDelete }) {
+        return <UXIcon icon={LucideTrash2Icon} onClick={onDelete} style={{ color: 'red' }} />
+    }
     ```
 
 The dumped attributes use HTML names (`class`, `stroke-width`, `xlink:href`); they are converted to React props
@@ -35,10 +44,13 @@ With an icon name known only at runtime, use `UXLazyIcon` with the `name` and th
 while the icon loads, or for an unknown name (default: nothing). Its other props are the ones of `UXIcon`:
 
 ```jsx
+// assets/components/StatusIcon.jsx
 import { UXLazyIcon } from '@silarhi/ux-icons-js/react'
-import { loaders } from '../var/icons/loaders.js'
+import { loaders } from '../../var/icons/loaders.js'
 
-const icon = <UXLazyIcon name={data.icon} loaders={loaders} fallback={null} />
+export function StatusIcon({ status }) {
+    return <UXLazyIcon name={status.icon} loaders={loaders} fallback={null} />
+}
 ```
 
 See [dynamic icon names](/javascript/dynamic-names/).

@@ -6,9 +6,10 @@ sidebar:
 ---
 
 ```vue
+<!-- assets/components/DeleteButton.vue -->
 <script setup>
 import { UXIcon } from '@silarhi/ux-icons-js/vue'
-import { LucideTrash2Icon } from '../var/icons/index.js'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
 </script>
 
 <template>
@@ -31,7 +32,19 @@ With an icon name known only at runtime, use `UXLazyIcon` with the `name` and th
 renders while the icon loads, or for an unknown name:
 
 ```vue
-<UXLazyIcon :name="data.icon" :loaders="loaders"><template #fallback>…</template></UXLazyIcon>
+<!-- assets/components/StatusIcon.vue -->
+<script setup>
+import { UXLazyIcon } from '@silarhi/ux-icons-js/vue'
+import { loaders } from '../../var/icons/loaders.js'
+
+defineProps(['status'])
+</script>
+
+<template>
+    <UXLazyIcon :name="status.icon" :loaders="loaders">
+        <template #fallback><span class="placeholder" /></template>
+    </UXLazyIcon>
+</template>
 ```
 
 See [dynamic icon names](/javascript/dynamic-names/).
