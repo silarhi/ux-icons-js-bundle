@@ -1,0 +1,77 @@
+---
+title: JavaScript API
+description: Every export of the @silarhi/ux-icons-js entry points, and of the dumped var/icons modules.
+sidebar:
+    order: 3
+---
+
+import Since from '@silarhi/docs-kit/components/Since.astro'
+
+`@silarhi/ux-icons-js` is an ES module with its TypeScript declarations. Each framework has its own entry point, so
+an application bundles only the one it imports.
+
+## `@silarhi/ux-icons-js`
+
+| Export                                  | Description                                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `renderIcon(icon, attributes?)`         | The icon as an HTML string, see [vanilla JavaScript](/javascript/vanilla/#rendericon)                       |
+| `createIconElement(icon, attributes?)`  | The icon as an `SVGSVGElement`, see [vanilla JavaScript](/javascript/vanilla/#createiconelement)            |
+| `resolveIcon(icon, attributes?)`        | The final attributes of the `<svg>` element, see [vanilla JavaScript](/javascript/vanilla/#resolveicon)     |
+| `loadIcon(loaders, name)`               | Loads an icon by its name, see [dynamic icon names](/javascript/dynamic-names/#loadicon)                    |
+| `getLoadedIcon(loaders, name)`          | An icon already loaded, synchronously, or `null`                                                            |
+| `preloadIcons(loaders, names)`          | <Since version="0.4" /> Loads several icons at once                                                         |
+| `hasIcon(loaders, name)`                | <Since version="0.4" /> Whether the dump knows a name, without loading it                                   |
+| `UXIconData` (type)                     | A dumped icon: `name`, `attributes` and `children`, see [the icon data](/javascript/vanilla/#the-icon-data) |
+| `UXIconNode`, `UXIconElement` (types)   | A node of the icon body: a text, or a `[tag, attributes, children?]` tuple                                  |
+| `UXIconAttributes` (type)               | The attributes you give, see [attributes](/javascript/attributes/)                                          |
+| `UXIconAttributeValue` (type)           | The value of one of these attributes                                                                        |
+| `UXIconLoaders`, `UXIconLoader` (types) | The `loaders` map of `var/icons/loaders.js`, and one of its entries                                         |
+| `UXIconName` (type)                     | <Since version="0.4" /> A name of the loaders, or any other string                                          |
+
+`attributes` defaults to `{}`. `name` accepts `null` and `undefined`, which load nothing.
+
+## `@silarhi/ux-icons-js/react`
+
+| Export                                   | Description                                                                                                          |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `UXIcon`                                 | Renders a dumped icon, see [React](/javascript/react/)                                                               |
+| `UXLazyIcon`                             | Renders an icon by its name, with a `fallback`, see [React](/javascript/react/#by-name)                              |
+| `useIcon(loaders, name)`                 | <Since version="0.4" /> A hook returning the icon once loaded, see [`useIcon()`](/javascript/dynamic-names/#useicon) |
+| `UXIconProps`, `UXLazyIconProps` (types) | The props of the components                                                                                          |
+
+## `@silarhi/ux-icons-js/preact`
+
+<Since version="0.3" />
+
+| Export                                   | Description                                                                                                          |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `UXIcon`                                 | Renders a dumped icon, see [Preact](/javascript/preact/)                                                             |
+| `UXLazyIcon`                             | Renders an icon by its name, with a `fallback`, see [Preact](/javascript/preact/#by-name)                            |
+| `useIcon(loaders, name)`                 | <Since version="0.4" /> A hook returning the icon once loaded, see [`useIcon()`](/javascript/dynamic-names/#useicon) |
+| `UXIconProps`, `UXLazyIconProps` (types) | The props of the components                                                                                          |
+
+## `@silarhi/ux-icons-js/vue`
+
+| Export                   | Description                                                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `UXIcon`                 | Renders a dumped icon, see [Vue](/javascript/vue/)                                                                                |
+| `UXLazyIcon`             | Renders an icon by its name, with a `fallback` slot, see [Vue](/javascript/vue/#by-name)                                          |
+| `useIcon(loaders, name)` | <Since version="0.4" /> A composable returning a ref to the icon once loaded; `loaders` and `name` can be values, refs or getters |
+
+## `@silarhi/ux-icons-js/element`
+
+<Since version="0.4" />
+
+| Export                                 | Description                                                                                                                                                  |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `defineIconElement(loaders, tagName?)` | Registers the `<ux-icon>` custom element (`tagName` defaults to `ux-icon`) and returns its class, see [the `<ux-icon>` element](/javascript/custom-element/) |
+
+## Dumped modules
+
+The bundle writes these modules into the [`dump_directory`](/reference/configuration/), see
+[files](/php/dumping/#files):
+
+| Module                 | Exports                                                           |
+| ---------------------- | ----------------------------------------------------------------- |
+| `var/icons/index.js`   | One `UXIconData` per icon, named after it: `LucideTrash2Icon`     |
+| `var/icons/loaders.js` | `loaders`, and the `IconName` type: the union of the dumped names |
