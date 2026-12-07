@@ -158,6 +158,6 @@ To run it as `ux-icons-js:dump` instead, add `new DumpIconsCommand($dumper)` to 
 | 7                    |                                                                                    | `$patterns` (`[]`): [`icons`](/php/dumping/#filtering-the-icons) |
 | 8                    |                                                                                    | `$dumpLoaders` (`true`): `dump_loaders`                          |
 
-`LocalSvgIconRegistry` and `IconFactory` are internal to `symfony/ux-icons`, with the same constructor from 2.36.1 to
-3.8. Without the bundle, nothing dumps the icons on cache warmup nor after `ux:icons:import`: run the script or the
-command.
+`LocalSvgIconRegistry` and `IconFactory` are internal to `symfony/ux-icons`, with the same constructor in every version
+this bundle supports (2.36.1+ and 3.5+). Without the bundle, nothing dumps the icons on cache warmup nor after
+`ux:icons:import`: run the script or the command.

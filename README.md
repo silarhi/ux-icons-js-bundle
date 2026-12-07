@@ -117,8 +117,9 @@ $dumper = new IconsDumper($resolver, $iconDir, $iconSetPaths, $aliases, __DIR__ 
 $application->addCommands([new DumpIconsCommand($dumper)]); // or $dumper->dump()
 ```
 
-`LocalSvgIconRegistry` and `IconFactory` are internal to `symfony/ux-icons`, with the same constructor from 2.36.1 to
-3.8. Without the bundle, nothing dumps the icons on cache warmup nor after `ux:icons:import`: run the command.
+`LocalSvgIconRegistry` and `IconFactory` are internal to `symfony/ux-icons`, with the same constructor in every version
+this bundle supports (2.36.1+ and 3.5+). Without the bundle, nothing dumps the icons on cache warmup nor after
+`ux:icons:import`: run the command.
 
 ## Quick start
 
