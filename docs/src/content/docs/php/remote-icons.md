@@ -40,8 +40,8 @@ $ php bin/console ux:icons:lock
 The bundle scans the `.js`, `.mjs`, `.jsx`, `.ts`, `.mts`, `.tsx`, `.vue`, `.svelte`, `.html` and `.twig` files of
 [`scan_directories`](/reference/configuration/) (`assets/` and `templates/` by default, `node_modules/` and `vendor/`
 excluded) for named imports from a module whose path contains `icons`, and for the names of the
-[`<ux-icon>` elements](/javascript/custom-element/). Aliased imports (`LucideXIcon as Close`) are found too, type
-imports are not.
+[`<ux-icon>` elements](/javascript/custom-element/). Aliased imports (`LucideXIcon as Close`) and type imports
+(`import type { LucideXIcon }`) are found too; inline type-only specifiers (`import { type LucideXIcon }`) are skipped.
 
 An export name can come from several icon names (`LucideTrash2Icon` is `lucide:trash-2` or `lucide:trash2`): every
 candidate is given to `ux:icons:lock`, which skips the ones Iconify does not know.
