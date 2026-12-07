@@ -42,7 +42,7 @@ const args = Object.keys(attributes).length > 0 ? `, ${literal(attributes)}` : '
 const js = `import { renderIcon } from '@silarhi/ux-icons-js'
 import { ${exportName} } from '../var/icons/index.js'
 
-element.innerHTML = renderIcon(${exportName}${args})`
+renderIcon(${exportName}${args})`
 const twig = `{{ ux_icon('${example.icon}'${args}) }}`
 
 /** Same as IconsDumper::exportName(): "lucide:trash-2" => "LucideTrash2Icon" */

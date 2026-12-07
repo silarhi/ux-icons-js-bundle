@@ -2,7 +2,7 @@
 title: Differences with symfony/ux#4072
 description: How this bundle differs from the upstream pull request it backports.
 sidebar:
-    order: 3
+    order: 5
 ---
 
 The bundle backports [symfony/ux#4072](https://github.com/symfony/ux/pull/4072), which added JavaScript rendering to

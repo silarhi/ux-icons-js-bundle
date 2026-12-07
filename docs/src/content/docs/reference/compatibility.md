@@ -2,7 +2,7 @@
 title: Compatibility
 description: Supported PHP, Symfony and symfony/ux-icons versions, and what differs on symfony/ux-icons 2.x.
 sidebar:
-    order: 2
+    order: 4
 ---
 
 | PHP     | Symfony         | `symfony/ux-icons` |

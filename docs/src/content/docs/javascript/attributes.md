@@ -38,6 +38,10 @@ Overriding an attribute keeps its position in the `<svg>` tag, like in PHP.
 decorative unless it carries a text alternative.
 
 ```js
+// assets/app.js
+import { renderIcon } from '@silarhi/ux-icons-js'
+import { LucideTrash2Icon } from '../var/icons/index.js'
+
 renderIcon(LucideTrash2Icon) // … aria-hidden="true">
 renderIcon(LucideTrash2Icon, { 'aria-label': 'Delete' }) // … aria-label="Delete">
 renderIcon(LucideTrash2Icon, { 'aria-hidden': false }) // … aria-hidden="false">

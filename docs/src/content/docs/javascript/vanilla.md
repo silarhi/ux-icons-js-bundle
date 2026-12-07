@@ -5,12 +5,8 @@ sidebar:
     order: 1
 ---
 
-```js
-import { createIconElement, renderIcon, resolveIcon } from '@silarhi/ux-icons-js'
-import { LucideTrash2Icon } from '../var/icons/index.js'
-```
-
-All three functions take a dumped icon and optional attributes. Attributes accept the same values as `ux_icon()`:
+`@silarhi/ux-icons-js` exports `createIconElement()`, `renderIcon()` and `resolveIcon()`. All three functions take a
+dumped icon, imported from `var/icons/index.js`, and optional attributes. Attributes accept the same values as `ux_icon()`:
 see [attributes](/javascript/attributes/).
 
 ## `createIconElement()`
@@ -19,7 +15,16 @@ Creates the icon as an `SVGSVGElement`, with `document.createElementNS()`: no HT
 is needed, which suits a strict Content Security Policy or a Stimulus controller.
 
 ```js
-button.append(createIconElement(LucideTrash2Icon, { width: '2em' }))
+// assets/controllers/delete_button_controller.js
+import { Controller } from '@hotwired/stimulus'
+import { createIconElement } from '@silarhi/ux-icons-js'
+import { LucideTrash2Icon } from '../../var/icons/index.js'
+
+export default class extends Controller {
+    connect() {
+        this.element.append(createIconElement(LucideTrash2Icon, { width: '2em' }))
+    }
+}
 ```
 
 Namespaced attributes such as `xlink:href` are set with their namespace.
@@ -29,6 +34,10 @@ Namespaced attributes such as `xlink:href` are set with their namespace.
 Returns the icon as an HTML string, byte for byte the one `ux_icon()` renders (with `symfony/ux-icons` 3):
 
 ```js
+// assets/app.js
+import { renderIcon } from '@silarhi/ux-icons-js'
+import { LucideTrash2Icon } from '../var/icons/index.js'
+
 renderIcon(LucideTrash2Icon, { class: 'text-danger', 'aria-label': 'Delete' })
 // <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" … class="text-danger" aria-label="Delete">…</svg>
 ```
@@ -38,9 +47,13 @@ Useful for a template literal or a server-side render; prefer `createIconElement
 ## `resolveIcon()`
 
 Returns the final attributes of the root `<svg>` element, the dumped ones merged with the given ones, as strings. Use
-it to render icons with another framework (Svelte, Lit, Preact…):
+it to render icons with another framework, such as Svelte or Lit:
 
 ```js
+// assets/app.js
+import { resolveIcon } from '@silarhi/ux-icons-js'
+import { LucideTrash2Icon } from '../var/icons/index.js'
+
 resolveIcon(LucideTrash2Icon, { class: 'text-danger' })
 // { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', fill: 'none', …, class: 'text-danger', 'aria-hidden': 'true' }
 ```

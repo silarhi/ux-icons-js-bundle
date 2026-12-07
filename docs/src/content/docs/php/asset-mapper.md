@@ -17,10 +17,15 @@ Only the imported icons end up in your bundle. An alias makes the imports shorte
 
 ```js
 // webpack.config.js
+const path = require('node:path')
+const Encore = require('@symfony/webpack-encore')
+
+// ...
 Encore.addAliases({ '@icons': path.resolve(__dirname, 'var/icons/index.js') })
 ```
 
 ```js
+// assets/app.js
 import { LucideTrash2Icon } from '@icons'
 ```
 
@@ -46,6 +51,7 @@ return [
 ```
 
 ```js
+// assets/app.js
 import { LucideTrash2Icon } from '@icons'
 import { loaders } from '@icons/loaders'
 ```

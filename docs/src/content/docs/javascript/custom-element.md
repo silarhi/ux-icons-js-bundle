@@ -8,6 +8,10 @@ sidebar:
 `defineIconElement()` registers a `<ux-icon>` custom element, to render an icon by its name in HTML written outside of a
 framework: Twig templates, Turbo Streams, HTML built by a Stimulus controller or returned by an API.
 
+:::note[Added in 0.4]
+The `@silarhi/ux-icons-js/element` entry point, and the `<ux-icon>` names found by `ux:icons:lock`.
+:::
+
 ```js
 // assets/app.js
 import { defineIconElement } from '@silarhi/ux-icons-js/element'
@@ -16,7 +20,8 @@ import { loaders } from '../var/icons/loaders.js'
 defineIconElement(loaders)
 ```
 
-```html
+```twig
+{# templates/product/_delete_button.html.twig #}
 <button type="button">
     <ux-icon name="lucide:trash-2" class="text-danger" aria-label="Delete"></ux-icon>
 </button>
