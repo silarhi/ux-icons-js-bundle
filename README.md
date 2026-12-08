@@ -38,7 +38,7 @@
 <h1 align="center">UX Icons JS Bundle</h1>
 
 <p align="center">
-    <strong>Render <a href="https://symfony.com/bundles/ux-icons/current/index.html">Symfony UX Icons</a> in JavaScript, React, Preact and Vue.</strong><br>
+    <strong>Render <a href="https://symfony.com/bundles/ux-icons">Symfony UX Icons</a> in JavaScript, React, Preact and Vue.</strong><br>
     Same attributes, same configuration, same HTML as <code>ux_icon()</code>, without <code>innerHTML</code>.
 </p>
 
