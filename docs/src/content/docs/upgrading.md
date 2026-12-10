@@ -1,17 +1,22 @@
 ---
 title: Upgrading
-description: What to change in your application when you upgrade silarhi/ux-icons-js-bundle and @silarhi/ux-icons-js to a new 0.x release.
+description: What to change in your application when you upgrade silarhi/ux-icons-js-bundle and @silarhi/ux-icons-js to a new major release.
 ---
 
-Until 1.0, each minor release (0.4, 0.5) can break compatibility, as a major release would. Upgrade the Composer and
-the npm package together: both are released from the same git tag. This page lists, for each of the last minor
-releases, what needs an action from you; 0.3 needs none. The [CHANGELOG](https://github.com/silarhi/ux-icons-js-bundle/blob/main/CHANGELOG.md)
+Since 1.0, the packages follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): only a major release
+(2.0) can break compatibility. Before it, each 0.x minor release could, as a major release would. Upgrade the Composer
+and the npm package together: both are released from the same git tag. This page lists, for each release that breaks
+something, what needs an action from you. The [CHANGELOG](https://github.com/silarhi/ux-icons-js-bundle/blob/main/CHANGELOG.md)
 lists every change.
 
 ```bash
-composer require silarhi/ux-icons-js-bundle:^0.5
-pnpm add @silarhi/ux-icons-js@^0.5
+composer require silarhi/ux-icons-js-bundle:^1.0
+pnpm add @silarhi/ux-icons-js@^1.0
 ```
+
+## Upgrading to 1.0
+
+1.0 has the same API as 0.5: change the constraints to `^1.0`, nothing else.
 
 ## Upgrading to 0.5
 
