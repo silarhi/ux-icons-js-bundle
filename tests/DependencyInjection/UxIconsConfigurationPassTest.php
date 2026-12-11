@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Silarhi\UxIconsJsBundle\Tests\DependencyInjection;
 
-use LogicException;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Silarhi\UxIconsJsBundle\DependencyInjection\UxIconsConfigurationPass;
+use Silarhi\UxIconsJsBundle\Exception\MissingUxIconsBundleException;
 use Symfony\Component\Config\Resource\DirectoryResource;
 use Symfony\Component\Config\Resource\FileExistenceResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -31,8 +31,8 @@ final class UxIconsConfigurationPassTest extends TestCase
 {
     public function testRequiresUxIconsBundle(): void
     {
-        $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('SilarhiUxIconsJsBundle requires Symfony\UX\Icons\UXIconsBundle');
+        $this->expectException(MissingUxIconsBundleException::class);
+        $this->expectExceptionMessage('SilarhiUxIconsJsBundle requires Symfony\UX\Icons\UXIconsBundle: enable it in config/bundles.php.');
 
         (new UxIconsConfigurationPass())->process(new ContainerBuilder());
     }

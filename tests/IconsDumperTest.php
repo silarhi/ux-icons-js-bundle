@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Silarhi\UxIconsJsBundle\Tests;
 
-use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\TestCase;
+use Silarhi\UxIconsJsBundle\Exception\ExportNameCollisionException;
+use Silarhi\UxIconsJsBundle\Exception\InvalidSvgException;
 use Silarhi\UxIconsJsBundle\IconResolver;
 use Silarhi\UxIconsJsBundle\IconsDumper;
 use stdClass;
@@ -192,10 +194,20 @@ final class IconsDumperTest extends TestCase
     {
         $dumper = $this->createDumper(aliases: ['sub-check' => 'user']);
 
-        $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('Icons "sub:check" and "sub-check" would both be exported as "SubCheckIcon"');
+        $this->expectException(ExportNameCollisionException::class);
+        $this->expectExceptionMessage('Icons "sub:check" and "sub-check" would both be exported as "SubCheckIcon", rename one of them.');
 
         $dumper->dump();
+    }
+
+    public function testIconNamesThrowsOnExportNameCollision(): void
+    {
+        $dumper = $this->createDumper(aliases: ['sub-check' => 'user']);
+
+        $this->expectException(ExportNameCollisionException::class);
+        $this->expectExceptionMessage('Icons "sub:check" and "sub-check" would both be exported as "SubCheckIcon", rename one of them.');
+
+        $dumper->iconNames();
     }
 
     public function testMissingIconSetDirectory(): void
@@ -219,6 +231,18 @@ final class IconsDumperTest extends TestCase
     public function testChildren(string $innerSvg, array $expected): void
     {
         self::assertSame(json_encode($expected), json_encode(IconsDumper::children($innerSvg)));
+    }
+
+    /**
+     * The HTML 5 parser closes the SVG element and drops a frameset after it: the body has no element left.
+     */
+    #[RequiresPhp('>= 8.4.0')]
+    public function testChildrenThrowsOnInvalidSvg(): void
+    {
+        $this->expectException(InvalidSvgException::class);
+        $this->expectExceptionMessage('The icon body is not valid SVG.');
+
+        IconsDumper::children('</svg><frameset></frameset>');
     }
 
     /**

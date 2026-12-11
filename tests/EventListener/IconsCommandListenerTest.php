@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Silarhi\UxIconsJsBundle\Tests\EventListener;
 
 use Closure;
-use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Silarhi\UxIconsJsBundle\EventListener\IconsCommandListener;
+use Silarhi\UxIconsJsBundle\Exception\ExportNameCollisionException;
 use Silarhi\UxIconsJsBundle\IconResolver;
 use Silarhi\UxIconsJsBundle\IconsDumper;
 use Symfony\Component\Console\Command\Command;
@@ -96,7 +96,7 @@ final class IconsCommandListenerTest extends TestCase
         // the command runs: the collision is only reported once it is done
         $this->listener->onCommand(new ConsoleCommandEvent($command, $input, $output));
 
-        $this->expectException(LogicException::class);
+        $this->expectException(ExportNameCollisionException::class);
         $this->expectExceptionMessage('would both be exported as "SubCheckIcon"');
 
         $this->listener->onTerminate(new ConsoleTerminateEvent($command, $input, $output, Command::SUCCESS));
