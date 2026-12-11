@@ -21,8 +21,7 @@ use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 
 /**
  * Needs symfony/config and symfony/dependency-injection, which only the bundle uses: the "PHPUnit without the bundle
- * dependencies" CI job, added once symfony/ux#4378 stops symfony/ux-icons from requiring the framework, excludes this
- * group.
+ * dependencies" CI job excludes this group.
  */
 #[Group('bundle')]
 final class SilarhiUxIconsJsBundleTest extends TestCase

@@ -36,8 +36,8 @@ The package suggests two more:
 
 :::note[Changed in 0.5]
 `symfony/framework-bundle`, `symfony/config` and `symfony/dependency-injection` are no longer required by the package:
-only the bundle class uses them. `symfony/ux-icons` still requires the framework until
-[symfony/ux#4378](https://github.com/symfony/ux/pull/4378) is released.
+only the bundle class uses them. `symfony/ux-icons` requires the framework up to 3.8: only 3.9+
+([symfony/ux#4378](https://github.com/symfony/ux/pull/4378)) installs without it.
 :::
 
 ## PHP
