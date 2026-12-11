@@ -40,6 +40,7 @@ src/
 ├── DependencyInjection/ # UxIconsConfigurationPass: copies the ux_icons configuration (the renderer and local registry
 │                       #   arguments) into the resolver and the dumper, tracks the icon directories for the dev rebuild
 ├── EventListener/      # IconsCommandListener: dumps again after ux:icons:import / ux:icons:lock, prints the new exports
+├── Exception/          # UxIconsJsExceptionInterface and the exceptions implementing it (see Domain Exceptions)
 ├── Finder/             # JavaScriptIconFinder (@internal, ux_icons.finder tag, ux-icons 3.x): imports from the dumped
 │                       #   module and <ux-icon name="…"> elements, for ux:icons:lock
 ├── IconResolver.php    # Resolves an icon with its configured attributes, port of ux-icons' internal IconRenderer
@@ -123,7 +124,7 @@ php docs/scripts/render-examples.php
   `export const XIcon = {name, attributes, children}` per icon, tree-shakeable), `index.d.ts`, and with
   `dump_loaders` `loaders.js` / `loaders.d.ts` plus one `icons/<id>.js` module per icon for the names known only at
   runtime. Files are rewritten only when their content changes (a watching bundler would rebuild every chunk), stale
-  icon modules are removed. Two names with the same export name are a `LogicException`.
+  icon modules are removed. Two names with the same export name are an `ExportNameCollisionException`.
 - **Same attributes as `ux_icon()`.** `IconResolver` ports the attribute resolution of the final, internal
   `Symfony\UX\Icons\IconRenderer` (default, icon set and suffix attributes, aliases); invocation attributes and the
   automatic `aria-hidden` are applied on the JavaScript side. `assets/test/parity.test.ts` and the docs build compare
@@ -136,8 +137,8 @@ php docs/scripts/render-examples.php
   the chain with Iconify: a dump never downloads. An alias of a remote icon not imported yet is skipped.
 - **Wiring through a compiler pass.** `loadExtension()` registers the services with `AbstractArgument`s;
   `UxIconsConfigurationPass` fills them from the `.ux_icons.icon_renderer` and local registry definitions (a
-  `LogicException` when UXIconsBundle is missing) and tracks the icon directories with `fileExists()`, so adding,
-  changing or removing an SVG rebuilds the container in `dev`, which dumps again.
+  `MissingUxIconsBundleException` when UXIconsBundle is missing) and tracks the icon directories with `fileExists()`,
+  so adding, changing or removing an SVG rebuilds the container in `dev`, which dumps again.
 - **AssetMapper**: `prependExtension()` processes the bundle configuration early to map `dump_directory` as
   `var/icons` (`ASSET_MAPPER_NAMESPACE`), only when AssetMapper is available (FrameworkBundle's config before
   Symfony 8.2, `AssetMapperBundle` after).
@@ -153,15 +154,23 @@ php docs/scripts/render-examples.php
 
 ## Domain Exceptions
 
-The package has no exception classes of its own; it throws:
+Every exception the package throws implements `Exception\UxIconsJsExceptionInterface` (extends `Throwable`), so users
+catch any of them with one type. Never throw a bare SPL exception from `src/`: add a class to `src/Exception/`,
+extending the SPL exception it is. Since 1.1 each one extends the SPL class thrown at its place before, so existing
+`catch (LogicException)` / `catch (RuntimeException)` blocks still catch it: keep it that way until the next major.
 
-| Exception                                            | Thrown by                            | When                                              |
-| ---------------------------------------------------- | ------------------------------------ | ------------------------------------------------- |
-| `LogicException`                                     | `IconsDumper::dump()`, `iconNames()` | Two icon names would share one export name        |
-| `LogicException`                                     | `UxIconsConfigurationPass`           | UXIconsBundle is not registered                   |
-| `RuntimeException`                                   | `IconsDumper::children()`            | The icon body is not valid SVG                    |
-| `Symfony\Component\Filesystem\Exception\IOException` | `IconsDumper::dump()`                | A file of the dump directory cannot be written    |
-| `Symfony\UX\Icons\Exception\IconNotFoundException`   | `IconResolver::resolve()`            | No local icon has this name (the dumper skips it) |
+| Exception                       | Extends            | Thrown by                                     | When                                       |
+| ------------------------------- | ------------------ | --------------------------------------------- | ------------------------------------------ |
+| `ExportNameCollisionException`  | `LogicException`   | `IconsDumper::dump()`, `iconNames()`          | Two icon names would share one export name |
+| `MissingUxIconsBundleException` | `LogicException`   | `UxIconsConfigurationPass`                    | UXIconsBundle is not registered            |
+| `InvalidSvgException`           | `RuntimeException` | `IconsDumper::children()`, `legacyChildren()` | The icon body is not valid SVG             |
+
+Exceptions of the dependencies are let through, never wrapped:
+
+| Exception                                            | Thrown by                 | When                                              |
+| ---------------------------------------------------- | ------------------------- | ------------------------------------------------- |
+| `Symfony\Component\Filesystem\Exception\IOException` | `IconsDumper::dump()`     | A file of the dump directory cannot be written    |
+| `Symfony\UX\Icons\Exception\IconNotFoundException`   | `IconResolver::resolve()` | No local icon has this name (the dumper skips it) |
 
 `docs/src/content/docs/reference/services.md` lists them for users: keep both in sync.
 

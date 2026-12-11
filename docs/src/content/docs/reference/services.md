@@ -64,7 +64,8 @@ final class IconUploader
 
 ## Extension points
 
-The bundle defines no interface nor tag of its own, and its classes are final. It plugs into `symfony/ux-icons`:
+The bundle defines no extension interface nor tag of its own, and its classes are final. It plugs into
+`symfony/ux-icons`:
 
 - `silarhi_ux_icons_js.icon_finder` implements `Symfony\UX\Icons\IconFinderInterface`, tagged `ux_icons.finder`: it
   gives `ux:icons:lock` the icons imported in JavaScript and the names of the `<ux-icon>` elements.
@@ -97,13 +98,27 @@ new icons: see [remote icons](/php/remote-icons/).
 
 ## Exceptions
 
-| Exception                                            | Thrown by                                         | When                                                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `LogicException`                                     | The container compilation                         | `UXIconsBundle` is not registered in `config/bundles.php`                                                     |
-| `LogicException`                                     | `IconsDumper::dump()`, `IconsDumper::iconNames()` | Two icons map to the same export name, e.g. `sub:check` and the alias `sub-check`: rename one of them         |
-| `RuntimeException`                                   | `IconsDumper::dump()`                             | The body of an SVG file cannot be parsed                                                                      |
-| `Symfony\Component\Filesystem\Exception\IOException` | `IconsDumper::dump()`                             | A file of the dump directory cannot be written or removed                                                     |
-| `Symfony\UX\Icons\Exception\IconNotFoundException`   | `IconResolver::resolve()`                         | No local icon has this name. `IconsDumper` skips these icons, e.g. an alias of a remote icon not imported yet |
+:::note[Added in 1.1]
+Every exception of the bundle implements `Silarhi\UxIconsJsBundle\Exception\UxIconsJsExceptionInterface`, and
+extends the exception thrown at its place before: a `catch (LogicException)` or `catch (RuntimeException)` block still
+catches it.
+:::
+
+The exceptions of the bundle are in the `Silarhi\UxIconsJsBundle\Exception` namespace. Catch
+`UxIconsJsExceptionInterface` to handle any of them:
+
+| Exception                       | Extends            | Thrown by                                         | When                                                                                                  |
+| ------------------------------- | ------------------ | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `MissingUxIconsBundleException` | `LogicException`   | The container compilation                         | `UXIconsBundle` is not registered in `config/bundles.php`                                             |
+| `ExportNameCollisionException`  | `LogicException`   | `IconsDumper::dump()`, `IconsDumper::iconNames()` | Two icons map to the same export name, e.g. `sub:check` and the alias `sub-check`: rename one of them |
+| `InvalidSvgException`           | `RuntimeException` | `IconsDumper::dump()`, `IconsDumper::children()`  | The body of an SVG file cannot be parsed                                                              |
+
+The bundle lets these exceptions of its dependencies through:
+
+| Exception                                            | Thrown by                 | When                                                                                                          |
+| ---------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Symfony\Component\Filesystem\Exception\IOException` | `IconsDumper::dump()`     | A file of the dump directory cannot be written or removed                                                     |
+| `Symfony\UX\Icons\Exception\IconNotFoundException`   | `IconResolver::resolve()` | No local icon has this name. `IconsDumper` skips these icons, e.g. an alias of a remote icon not imported yet |
 
 The icons are dumped on cache warmup, so an export name collision also makes `cache:clear` fail, with both icon names
 in the message.

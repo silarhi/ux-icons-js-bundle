@@ -20,8 +20,8 @@ use DOMText;
 
 use function in_array;
 
-use LogicException;
-use RuntimeException;
+use Silarhi\UxIconsJsBundle\Exception\ExportNameCollisionException;
+use Silarhi\UxIconsJsBundle\Exception\InvalidSvgException;
 
 use function sprintf;
 
@@ -101,6 +101,9 @@ final readonly class IconsDumper
 
     /**
      * @return list<string> the dumped icon names
+     *
+     * @throws ExportNameCollisionException when two icon names would share one export name
+     * @throws InvalidSvgException          when the body of an icon is not valid SVG
      */
     public function dump(): array
     {
@@ -160,6 +163,8 @@ final readonly class IconsDumper
      * The names of the icons a dump would export, without dumping them.
      *
      * @return list<string>
+     *
+     * @throws ExportNameCollisionException when two icon names would share one export name
      */
     public function iconNames(): array
     {
@@ -184,6 +189,8 @@ final readonly class IconsDumper
      *     '<g fill="none"><path d="M0 0"></path></g>' => [['g', {fill: 'none'}, [['path', {d: 'M0 0'}]]]]
      *
      * @return list<array{0: string, 1: object, 2?: list<mixed>}|string>
+     *
+     * @throws InvalidSvgException when the inner SVG cannot be parsed
      */
     public static function children(string $innerSvg): array
     {
@@ -197,7 +204,7 @@ final readonly class IconsDumper
     {
         // The inner SVG is serialized as HTML (see IconFactory::innerSvg()), so it is parsed like a browser parses the "ux_icon()" output
         $document = \Dom\HTMLDocument::createFromString('<!DOCTYPE html><svg>' . $innerSvg . '</svg>', \LIBXML_NOERROR);
-        $svg = $document->body->firstElementChild ?? throw new RuntimeException('The icon body is not valid SVG.');
+        $svg = $document->body->firstElementChild ?? throw new InvalidSvgException();
 
         return self::nodes($svg);
     }
@@ -215,7 +222,7 @@ final readonly class IconsDumper
     {
         $document = new DOMDocument();
         $document->loadHTML('<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><svg>' . $innerSvg . '</svg></body></html>', \LIBXML_NOERROR | \LIBXML_NOWARNING | \LIBXML_NONET);
-        $svg = $document->getElementsByTagName('svg')->item(0) ?? throw new RuntimeException('The icon body is not valid SVG.');
+        $svg = $document->getElementsByTagName('svg')->item(0) ?? throw new InvalidSvgException();
 
         return self::legacyNodes($svg);
     }
@@ -236,7 +243,7 @@ final readonly class IconsDumper
 
             $exportName = self::exportName($name);
             if (isset($exports[$exportName])) {
-                throw new LogicException(sprintf('Icons "%s" and "%s" would both be exported as "%s", rename one of them.', $exports[$exportName][0], $name, $exportName));
+                throw new ExportNameCollisionException($exports[$exportName][0], $name, $exportName);
             }
 
             $exports[$exportName] = [$name, $icon];

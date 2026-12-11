@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Silarhi\UxIconsJsBundle\DependencyInjection;
 
-use LogicException;
+use Silarhi\UxIconsJsBundle\Exception\MissingUxIconsBundleException;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
@@ -35,7 +35,7 @@ final class UxIconsConfigurationPass implements CompilerPassInterface
     public function process(ContainerBuilder $container): void
     {
         if (!$container->hasDefinition(self::RENDERER) || !$container->hasDefinition(self::LOCAL_REGISTRY)) {
-            throw new LogicException('SilarhiUxIconsJsBundle requires Symfony\UX\Icons\UXIconsBundle: enable it in config/bundles.php.');
+            throw new MissingUxIconsBundleException();
         }
 
         $renderer = $container->getDefinition(self::RENDERER);
