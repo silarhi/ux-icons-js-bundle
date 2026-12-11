@@ -25,16 +25,23 @@
             "matchManagers": [
                 "composer"
             ],
+            "matchDepTypes": [
+                "require-dev"
+            ],
             "rangeStrategy": "bump"
         },
         {
+            "description": "The bundles of the functional tests and the optional integrations are tested against their minimal versions: never raise the lower bound, only widen for new majors",
             "matchManagers": [
                 "composer"
             ],
-            "matchDepNames": [
-                "php"
+            "matchDepTypes": [
+                "require-dev"
             ],
-            "enabled": false
+            "matchPackageNames": [
+                "symfony/**"
+            ],
+            "rangeStrategy": "widen"
         },
         {
             "description": "Symfony runtime requirements keep their minimal versions: never raise the lower bound, only widen for new majors",
@@ -48,6 +55,16 @@
                 "symfony/**"
             ],
             "rangeStrategy": "widen"
+        },
+        {
+            "description": "The PHP floor is a support decision, not a dependency update",
+            "matchManagers": [
+                "composer"
+            ],
+            "matchDepNames": [
+                "php"
+            ],
+            "enabled": false
         }
     ]
 }

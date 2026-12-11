@@ -6,6 +6,15 @@ file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Both packages are released from the
 same git tag; the npm package version follows that tag.
 
+## [1.0.1] - Unreleased
+
+### Changed
+
+- With `symfony/ux-icons` 3.9+, which no longer requires the framework
+  ([symfony/ux#4378](https://github.com/symfony/ux/pull/4378)), the package installs without
+  `symfony/framework-bundle`, `symfony/config` and `symfony/dependency-injection`: a CI job runs the unit tests without
+  them, on PHP 8.4 (`symfony/ux-icons` 2.x, the only major on PHP 8.2 and 8.3, still requires the framework).
+
 ## [1.0.0] - 2026-12-10
 
 ### Changed
@@ -116,6 +125,7 @@ same git tag; the npm package version follows that tag.
 - Compared with symfony/ux#4072, `resolveIcon()` keeps the position of an attribute dumped as `false` or given as
   `null` when it is set again, so `renderIcon()` output is byte for byte identical to `ux_icon()`.
 
+[1.0.1]: https://github.com/silarhi/ux-icons-js-bundle/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/silarhi/ux-icons-js-bundle/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/silarhi/ux-icons-js-bundle/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/silarhi/ux-icons-js-bundle/compare/v0.3.2...v0.4.0

@@ -75,8 +75,8 @@ PHP 8.2+, Symfony 6.4 / 7.x / 8.x, `symfony/ux-icons` 2.36.1+ or 3.5+ (3.x needs
 Preact 10/11 and Vue 3 are optional peer dependencies.
 
 The package does not require `symfony/framework-bundle`, `symfony/config` nor `symfony/dependency-injection`: only the
-bundle class uses them, see [Without the bundle](#without-the-bundle). `symfony/ux-icons` still requires the framework
-until [symfony/ux#4378](https://github.com/symfony/ux/pull/4378) is released; the CI job testing without it comes then.
+bundle class uses them, see [Without the bundle](#without-the-bundle). `symfony/ux-icons` requires the framework up to
+3.8: only 3.9+ ([symfony/ux#4378](https://github.com/symfony/ux/pull/4378)) installs without it.
 
 ## Installation
 
