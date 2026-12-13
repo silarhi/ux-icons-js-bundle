@@ -202,10 +202,10 @@ importers:
         version: 31.0.1
       preact:
         specifier: ^11.0.1
-        version: 11.3.0(preact-render-to-string@6.8.3)
+        version: 11.3.0(preact-render-to-string@6.8.4)
       preact-render-to-string:
         specifier: ^6.8.1
-        version: 6.8.3(preact@11.3.0)
+        version: 6.8.4(preact@11.3.0)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -919,8 +919,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  preact-render-to-string@6.8.3:
-    resolution: {integrity: sha512-yg04edGH7f5yfBUV4uyL2brzPB3e26AimLO5WNfUtwoCv8LBJ7Z+dElG8P5v+o8UqMUM6kZhnn4I/HEXNyP0ZQ==}
+  preact-render-to-string@6.8.4:
+    resolution: {integrity: sha512-OsrJuD6MuGhgmrwdqjPU4iJaCLcgLLz9XUBVZmrjzqTgdLZ1dzlCOue+i2L4Tv9gSSw9rhTff5Zgu5lTfP4iZA==}
     peerDependencies:
       preact: '>=10 || >= 11.0.0-0'
 
@@ -1720,13 +1720,13 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.4
 
-  preact-render-to-string@6.8.3(preact@11.3.0):
+  preact-render-to-string@6.8.4(preact@11.3.0):
     dependencies:
-      preact: 11.3.0(preact-render-to-string@6.8.3)
+      preact: 11.3.0(preact-render-to-string@6.8.4)
 
-  preact@11.3.0(preact-render-to-string@6.8.3):
+  preact@11.3.0(preact-render-to-string@6.8.4):
     optionalDependencies:
-      preact-render-to-string: 6.8.3(preact@11.3.0)
+      preact-render-to-string: 6.8.4(preact@11.3.0)
 
   punycode@2.3.1: {}
 
