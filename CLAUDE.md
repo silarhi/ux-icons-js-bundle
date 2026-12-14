@@ -206,8 +206,8 @@ the landing page (features, requirements, installation, quick start, links). Upd
 Structure, Architecture Notes, Domain Exceptions) and the PHPDoc of the public classes with it. After changing
 `docs/examples/` or the rendering code, run `php docs/scripts/render-examples.php` and commit `docs/src/data/`.
 
-`CHANGELOG.md`: an entry under the next version (`## [1.1.0] - Unreleased`, semver from the change), never a bare
-`[Unreleased]` section, with its compare link (`compare/v1.0.0...HEAD` until tagged). Prefix breaking changes with
+`CHANGELOG.md`: an entry under the next version (`## [X.Y.Z] - Unreleased`, semver from the change), never a bare
+`[Unreleased]` section, with its link (`[X.Y.Z]: …/compare/vA.B.C...HEAD` until tagged). Prefix breaking changes with
 **BC break:**.
 
 ## Releases
